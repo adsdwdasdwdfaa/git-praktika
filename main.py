@@ -36,9 +36,7 @@ def main():
                 for row in range(height):
                     current_row = []
                     for column in range(width):
-                        value = int(input(
-                            f"Элемент [{row}, {column}]: "
-                        ))
+                        value = int(input(f"Элемент [{row}, {column}]: "))
                         current_row.append(value)
                     array.append(current_row)
                 print("Массив заполнен.")
@@ -67,6 +65,7 @@ def main():
 
             print("\nФункции:")
             print("1. Напечатать индексы отрицательных элементов")
+            print("2. Показать элементы, кратные 5, и их индексы")
             print("0. Назад")
             function_choice = input("Выбери функцию: ")
 
@@ -80,9 +79,21 @@ def main():
                                 f"индекс [{row}, {column}]"
                             )
                             found = True
-
                 if not found:
                     print("Отрицательных элементов нет.")
+
+            elif function_choice == "2":
+                found = False
+                for row in range(height):
+                    for column in range(width):
+                        if array[row][column] % 5 == 0:
+                            print(
+                                f"Элемент {array[row][column]} кратен 5: "
+                                f"индекс [{row}, {column}]"
+                            )
+                            found = True
+                if not found:
+                    print("Элементов, кратных 5, нет.")
 
             elif function_choice != "0":
                 print("Такой функции пока нет.")
