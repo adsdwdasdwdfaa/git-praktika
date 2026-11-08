@@ -67,6 +67,7 @@ def main():
             print("2. Показать элементы, кратные 5, и их индексы")
             print("3. Вычислить суммы строк и столбцов")
             print("4. Найти сумму чётных элементов")
+            print("5. Вычесть последнюю строку из остальных")
             print("0. Назад")
             function_choice = input("Выбери функцию: ")
 
@@ -112,6 +113,19 @@ def main():
                         if array[row][column] % 2 == 0:
                             even_sum += array[row][column]
                 print(f"Сумма чётных элементов: {even_sum}")
+
+            elif function_choice == "5":
+                if height < 2:
+                    print("Для преобразования нужно не меньше двух строк.")
+                else:
+                    last_row = array[-1]
+                    for row in range(height - 1):
+                        for column in range(width):
+                            array[row][column] -= last_row[column]
+
+                    print("Преобразованный массив:")
+                    for row in array:
+                        print(row)
 
             elif function_choice != "0":
                 print("Такой функции пока нет.")
