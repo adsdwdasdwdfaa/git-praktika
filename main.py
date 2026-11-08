@@ -47,7 +47,6 @@ def main():
                     for _ in range(height)
                 ]
                 print("Массив заполнен случайными числами.")
-
             else:
                 print("Такого способа заполнения нет.")
 
@@ -66,6 +65,7 @@ def main():
             print("\nФункции:")
             print("1. Напечатать индексы отрицательных элементов")
             print("2. Показать элементы, кратные 5, и их индексы")
+            print("3. Вычислить суммы строк и столбцов")
             print("0. Назад")
             function_choice = input("Выбери функцию: ")
 
@@ -95,13 +95,21 @@ def main():
                 if not found:
                     print("Элементов, кратных 5, нет.")
 
+            elif function_choice == "3":
+                for row in range(height):
+                    print(f"Сумма строки {row}: {sum(array[row])}")
+                for column in range(width):
+                    column_sum = sum(
+                        array[row][column] for row in range(height)
+                    )
+                    print(f"Сумма столбца {column}: {column_sum}")
+
             elif function_choice != "0":
                 print("Такой функции пока нет.")
 
         elif choice == "0":
             print("Программа завершена.")
             break
-
         else:
             print("Такого пункта меню нет.")
 
