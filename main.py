@@ -1,4 +1,11 @@
+import random
+
+
 def main():
+    array = []
+    height = 0
+    width = 0
+
     while True:
         print("\n=== Работа с двумерным массивом ===")
         print("1. Ввести размер массива")
@@ -9,11 +16,83 @@ def main():
 
         choice = input("Выбери пункт: ")
 
-        if choice == "0":
+        if choice == "1":
+            height = int(input("Количество строк: "))
+            width = int(input("Количество столбцов: "))
+            array = []
+            print(f"Размер массива: {height} строк × {width} столбцов.")
+
+        elif choice == "2":
+            if height <= 0 or width <= 0:
+                print("Сначала введи размер массива.")
+                continue
+
+            print("1. Заполнить вручную")
+            print("2. Заполнить случайными числами от 0 до 100")
+            create_choice = input("Выбери способ: ")
+
+            if create_choice == "1":
+                array = []
+                for row in range(height):
+                    current_row = []
+                    for column in range(width):
+                        value = int(input(
+                            f"Элемент [{row}, {column}]: "
+                        ))
+                        current_row.append(value)
+                    array.append(current_row)
+                print("Массив заполнен.")
+
+            elif create_choice == "2":
+                array = [
+                    [random.randint(0, 100) for _ in range(width)]
+                    for _ in range(height)
+                ]
+                print("Массив заполнен случайными числами.")
+
+            else:
+                print("Такого способа заполнения нет.")
+
+        elif choice == "3":
+            if not array:
+                print("Массив ещё не создан.")
+            else:
+                for row in array:
+                    print(row)
+
+        elif choice == "4":
+            if not array:
+                print("Сначала создай массив.")
+                continue
+
+            print("\nФункции:")
+            print("1. Напечатать индексы отрицательных элементов")
+            print("0. Назад")
+            function_choice = input("Выбери функцию: ")
+
+            if function_choice == "1":
+                found = False
+                for row in range(height):
+                    for column in range(width):
+                        if array[row][column] < 0:
+                            print(
+                                f"Отрицательный элемент {array[row][column]}: "
+                                f"индекс [{row}, {column}]"
+                            )
+                            found = True
+
+                if not found:
+                    print("Отрицательных элементов нет.")
+
+            elif function_choice != "0":
+                print("Такой функции пока нет.")
+
+        elif choice == "0":
             print("Программа завершена.")
             break
+
         else:
-            print("Этот пункт добавим позже.")
+            print("Такого пункта меню нет.")
 
 
 if __name__ == "__main__":
