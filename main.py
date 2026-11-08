@@ -66,6 +66,7 @@ def main():
             print("1. Напечатать индексы отрицательных элементов")
             print("2. Показать элементы, кратные 5, и их индексы")
             print("3. Вычислить суммы строк и столбцов")
+            print("4. Найти сумму чётных элементов")
             print("0. Назад")
             function_choice = input("Выбери функцию: ")
 
@@ -103,6 +104,14 @@ def main():
                         array[row][column] for row in range(height)
                     )
                     print(f"Сумма столбца {column}: {column_sum}")
+
+            elif function_choice == "4":
+                even_sum = 0
+                for row in range(height):
+                    for column in range(width):
+                        if array[row][column] % 2 == 0:
+                            even_sum += array[row][column]
+                print(f"Сумма чётных элементов: {even_sum}")
 
             elif function_choice != "0":
                 print("Такой функции пока нет.")
