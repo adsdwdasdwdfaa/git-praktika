@@ -72,6 +72,19 @@ def run_function(array):
         print("Такой функции пока нет.")
 
 
+def read_int(prompt, positive=False):
+    """Повторять ввод до получения допустимого целого числа."""
+    while True:
+        try:
+            number = int(input(prompt))
+        except ValueError:
+            print("Введи целое число.")
+            continue
+        if not positive or number > 0:
+            return number
+        print("Размер должен быть больше нуля.")
+
+
 def main():
     array = []
     height = 0
@@ -88,8 +101,8 @@ def main():
         choice = input("Выбери пункт: ")
 
         if choice == "1":
-            height = int(input("Количество строк: "))
-            width = int(input("Количество столбцов: "))
+            height = read_int("Количество строк: ", positive=True)
+            width = read_int("Количество столбцов: ", positive=True)
             array = []
             print(f"Размер массива: {height} строк × {width} столбцов.")
 
@@ -107,7 +120,7 @@ def main():
                 for row in range(height):
                     current_row = []
                     for column in range(width):
-                        value = int(input(f"Элемент [{row}, {column}]: "))
+                        value = read_int(f"Элемент [{row}, {column}]: ")
                         current_row.append(value)
                     array.append(current_row)
                 print("Массив заполнен.")
