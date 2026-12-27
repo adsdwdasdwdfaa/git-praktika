@@ -85,6 +85,24 @@ def read_int(prompt, positive=False):
         print("Размер должен быть больше нуля.")
 
 
+def create_array(height, width):
+    """Вернуть новую матрицу или None при отмене."""
+    while True:
+        print("1. Заполнить вручную")
+        print("2. Заполнить случайными числами от 0 до 100")
+        print("0. Назад")
+        mode = input("Выбери способ: ").strip()
+        if mode == "0":
+            return None
+        if mode == "1":
+            return [[read_int(f"Элемент [{i}, {j}]: ") for j in range(width)]
+                    for i in range(height)]
+        if mode == "2":
+            return [[random.randint(0, 100) for _ in range(width)]
+                    for _ in range(height)]
+        print("Такого способа заполнения нет.")
+
+
 def main():
     array = []
     height = 0
@@ -98,7 +116,7 @@ def main():
         print("4. Выполнить функции")
         print("0. Выход")
 
-        choice = input("Выбери пункт: ")
+        choice = input("Выбери пункт: ").strip()
 
         if choice == "1":
             height = read_int("Количество строк: ", positive=True)
@@ -111,28 +129,10 @@ def main():
                 print("Сначала введи размер массива.")
                 continue
 
-            print("1. Заполнить вручную")
-            print("2. Заполнить случайными числами от 0 до 100")
-            create_choice = input("Выбери способ: ")
-
-            if create_choice == "1":
-                array = []
-                for row in range(height):
-                    current_row = []
-                    for column in range(width):
-                        value = read_int(f"Элемент [{row}, {column}]: ")
-                        current_row.append(value)
-                    array.append(current_row)
+            result = create_array(height, width)
+            if result is not None:
+                array = result
                 print("Массив заполнен.")
-
-            elif create_choice == "2":
-                array = [
-                    [random.randint(0, 100) for _ in range(width)]
-                    for _ in range(height)
-                ]
-                print("Массив заполнен случайными числами.")
-            else:
-                print("Такого способа заполнения нет.")
 
         elif choice == "3":
             if not array:
